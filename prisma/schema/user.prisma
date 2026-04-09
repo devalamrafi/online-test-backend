@@ -1,0 +1,62 @@
+model User {
+    id                 String     @id @default(uuid())
+    email              String     @unique
+    password           String
+    role               UserRole   @default(CANDIDATE)
+    needPasswordChange Boolean    @default(true)
+    status             UserStatus @default(ACTIVE)
+    createdAt          DateTime   @default(now())
+    updatedAt          DateTime   @updatedAt
+    admin              Admin?
+    employee           Employee?
+    candidate          Candidate?
+
+    @@map("users")
+}
+
+model Admin {
+    id            String   @id @default(uuid())
+    name          String
+    email         String   @unique
+    profilePhoto  String?
+    contactNumber String
+    isDeleted     Boolean  @default(false)
+    createdAt     DateTime @default(now())
+    updatedAt     DateTime @updatedAt
+
+    user User @relation(fields: [email], references: [email])
+
+    @@map("admins")
+}
+
+model Employee {
+    id                  String   @id @default(uuid())
+    name                String
+    email               String   @unique
+    profilePhoto        String?
+    contactNumber       String
+    address             String?
+    designation         String
+    isDeleted           Boolean  @default(false)
+    createdAt           DateTime @default(now())
+    updatedAt           DateTime @updatedAt
+
+    user User @relation(fields: [email], references: [email])
+
+    @@map("employees")
+}
+
+model Candidate {
+    id           String   @id @default(uuid())
+    email        String   @unique
+    name         String
+    profilePhoto String?
+    address      String?
+    isDeleted    Boolean  @default(false)
+    createdAt    DateTime @default(now())
+    updatedAt    DateTime @updatedAt
+
+    user User @relation(fields: [email], references: [email])
+
+    @@map("candidates")
+}

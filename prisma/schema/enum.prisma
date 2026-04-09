@@ -1,0 +1,16 @@
+enum UserRole {
+    EMPLOYEE
+    CANDIDATE
+    ADMIN
+}
+
+enum UserStatus {
+    ACTIVE
+    INACTIVE
+    DELETED
+}
+
+enum Gender {
+    MALE
+    FEMALE
+}

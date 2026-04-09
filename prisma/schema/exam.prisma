@@ -1,0 +1,28 @@
+model Exam {
+  id              String   @id @default(uuid())
+  title           String
+  totalCandidates Int
+  totalSlots      Int
+  questionType    String
+  startTime       DateTime
+  endTime         DateTime
+  duration        Int
+
+  questions       Question[]
+
+  createdAt       DateTime @default(now())
+}
+
+model Question {
+  id            String   @id @default(uuid())
+  questionTitle String
+  type          String   
+
+  options       Json?
+  correctAnswer Json?
+
+  examId        String
+  exam          Exam     @relation(fields: [examId], references: [id])
+
+  createdAt     DateTime @default(now())
+}
