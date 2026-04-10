@@ -22,7 +22,19 @@ const createQuestionsValidationSchema = z.object({
   ),
 });
 
+const submitExamValidationSchema = z.object({
+  examId: z.string(),
+  candidateId: z.string(),
+  answers: z.array(
+    z.object({
+      questionId: z.string(),
+      answer: z.any(), // string | array | text
+    })
+  ),
+});
+
 export const ExamValidation = {
   createExamValidationSchema,
   createQuestionsValidationSchema,
+  submitExamValidationSchema
 };

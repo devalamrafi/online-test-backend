@@ -8,21 +8,53 @@ model Exam {
   endTime         DateTime
   duration        Int
 
-  questions       Question[]
+  questions   Question[]
+  submissions ExamSubmission[]
 
-  createdAt       DateTime @default(now())
+  createdAt DateTime @default(now())
 }
 
 model Question {
-  id            String   @id @default(uuid())
+  id            String @id @default(uuid())
   questionTitle String
-  type          String   
+  type          String
 
   options       Json?
   correctAnswer Json?
 
-  examId        String
-  exam          Exam     @relation(fields: [examId], references: [id])
+  examId String
+  exam   Exam   @relation(fields: [examId], references: [id])
 
-  createdAt     DateTime @default(now())
+  answers Answer[] // ✅ CORRECT PLACE
+
+  createdAt DateTime @default(now())
+}
+
+model ExamSubmission {
+  id          String @id @default(uuid())
+  examId      String
+  candidateId String
+
+  exam      Exam      @relation(fields: [examId], references: [id])
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+
+  answers Answer[] // ✅ CORRECT PLACE
+
+  startedAt   DateTime  @default(now())
+  submittedAt DateTime?
+
+  createdAt DateTime @default(now())
+}
+
+model Answer {
+  id           String @id @default(uuid())
+  submissionId String
+  questionId   String
+
+  submission ExamSubmission @relation(fields: [submissionId], references: [id])
+  question   Question       @relation(fields: [questionId], references: [id])
+
+  answer Json?
+
+  createdAt DateTime @default(now())
 }

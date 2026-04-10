@@ -57,6 +57,7 @@ model Candidate {
     updatedAt    DateTime @updatedAt
 
     user User @relation(fields: [email], references: [email])
+    submissions ExamSubmission[]
 
     @@map("candidates")
 }
