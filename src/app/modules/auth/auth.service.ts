@@ -11,7 +11,13 @@ const loginService = async (payload: { email: string; password: string }) => {
       status: UserStatus.ACTIVE,
     },
   });
-  console.log(user);
+
+  const candidate = await prisma.candidate.findUnique({
+    where: {
+      email: payload.email,
+    },
+  });
+
 
   const isPasswordValid = await bcrypt.compare(payload.password, user.password);
   if (!isPasswordValid) {
@@ -37,6 +43,8 @@ const loginService = async (payload: { email: string; password: string }) => {
       id: user.id,
       email: user.email,
       role: user.role,
+      name: user.name,
+      candidateId: candidate?.id ?? null,
     },
   };
 };

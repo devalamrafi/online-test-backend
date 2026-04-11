@@ -20,6 +20,7 @@ const createCandidate = async (req: Request) => {
       data: {
         email: req.body.candidate.email,
         password: hashedPassword,
+        name: req.body.candidate.name,
       },
     });
 
@@ -45,6 +46,7 @@ const createEmployee = async (req: Request) => {
         email: req.body.employee.email,
         password: hashedPassword,
         role: "EMPLOYEE",
+        name: req.body.employee.name,
       },
     });
 
@@ -72,6 +74,7 @@ const createAdmin = async (req: Request) => {
         email: req.body.admin.email,
         password: hashedPassword,
         role: "ADMIN",
+        name: req.body.admin.name,
       },
     });
 

@@ -61,6 +61,9 @@ const getQuestionsByExam = async (examId: string) => {
   const result = await prisma.question.findMany({
     where: { examId },
     orderBy: { createdAt: "asc" },
+    include: {
+      exam:true
+    }
   });
 
   return result;
