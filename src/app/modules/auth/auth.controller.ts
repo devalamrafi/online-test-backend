@@ -25,7 +25,10 @@ const login = catchAsync(async (req: Request, res: Response) => {
     statusCode: 201,
     success: true,
       data: {
-          needPasswordChange: needPasswordChange,
+        needPasswordChange: needPasswordChange,
+        user: result.user,
+        access_token: accessToken,
+        refresh_token: refreshToken,
     },
     message: "User logged in successfully",
   });

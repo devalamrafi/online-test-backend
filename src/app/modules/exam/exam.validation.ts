@@ -4,6 +4,7 @@ const createExamValidationSchema = z.object({
   title: z.string().nonempty(),
   totalCandidates: z.number(),
   totalSlots: z.number(),
+  questionSet: z.number(),
   questionType: z.string(),
   startTime: z.string(),
   endTime: z.string(),

@@ -11,21 +11,34 @@ const loginService = async (payload: { email: string; password: string }) => {
       status: UserStatus.ACTIVE,
     },
   });
+  console.log(user);
 
   const isPasswordValid = await bcrypt.compare(payload.password, user.password);
   if (!isPasswordValid) {
     throw new Error("Password is incorrect");
   }
 
-  const accessToken = jwtHelper.generateToken( { email: user.email, role: user.role }, config.jwt.secret!, config.jwt.expiresIn! );
-  const refreshToken = jwtHelper.generateToken( { email: user.email, role: user.role }, config.jwt.refreshSecret!, config.jwt.refreshExpiresIn! );
+  const accessToken = jwtHelper.generateToken(
+    { email: user.email, role: user.role },
+    config.jwt.secret!,
+    config.jwt.expiresIn!,
+  );
+  const refreshToken = jwtHelper.generateToken(
+    { email: user.email, role: user.role },
+    config.jwt.refreshSecret!,
+    config.jwt.refreshExpiresIn!,
+  );
 
-    return {
-        accessToken,
-        refreshToken,
-        needPasswordChange: user.needPasswordChange,
-    }
-    
+  return {
+    accessToken,
+    refreshToken,
+    needPasswordChange: user.needPasswordChange,
+    user: {
+      id: user.id,
+      email: user.email,
+      role: user.role,
+    },
+  };
 };
 
 export const authService = {
