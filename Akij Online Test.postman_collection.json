@@ -1,0 +1,341 @@
+{
+  "info": {
+    "_postman_id": "be451ad8-6845-46fe-9b9e-6a4d82bfc5d2",
+    "name": "Akij Online Test",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52830611",
+    "_collection_link": "https://go.postman.co/collection/52830611-be451ad8-6845-46fe-9b9e-6a4d82bfc5d2?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Users Online Test",
+      "item": [
+        {
+          "name": "Create Candidate",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "uuid": "38630bd7-826e-44f9-9f99-2e8c7624c579",
+                  "src": "/D:/Me/image/resize.jpg"
+                },
+                {
+                  "key": "data",
+                  "value": "{\n    \"password\": \"qwerty\",\n    \"candidate\": {\n        \"name\": \"Rafiul Alam Tonmoy\",\n        \"email\": \"rafiulalam@sprwforge.com\"\n    }\n}",
+                  "type": "text",
+                  "uuid": "9f889799-d82d-4ae1-9b09-f936870e7597"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{URL}}users/create-candidate",
+              "host": [
+                "{{URL}}users"
+              ],
+              "path": [
+                "create-candidate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "uuid": "388f526c-bc01-4d66-813b-6b0f23492416",
+                  "src": "/D:/Me/image/resize.jpg"
+                },
+                {
+                  "key": "data",
+                  "value": "{\n    \"password\": \"securePass123\",\n    \"employee\": {\n        \"name\": \"Dr. Arafat Rahman\",\n        \"email\": \"arafat.rahman@example.com\",\n        \"contactNumber\": \"01712345678\",\n        \"designation\": \"Manager\",\n        \"address\": \"Dhaka\"\n    }\n}",
+                  "type": "text",
+                  "uuid": "f998b02e-4e9e-4282-8082-b1089ef85af8"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{URL}}users/create-employee",
+              "host": [
+                "{{URL}}users"
+              ],
+              "path": [
+                "create-employee"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Admin",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "uuid": "53db9288-93cc-48c6-afc3-4eb1b0feeb13",
+                  "src": "/D:/Me/image/resize.jpg"
+                },
+                {
+                  "key": "data",
+                  "value": "{\n    \"password\": \"qwerty\",\n    \"admin\": {\n        \"name\": \"Rafiul Alam\",\n        \"email\": \"admin@healthserver.com\",\n        \"contactNumber\": \"01648886671\"\n    }\n}",
+                  "type": "text",
+                  "uuid": "6afc9b4a-c8b8-4009-836a-a662ca76e8f8"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{URL}}users/create-admin",
+              "host": [
+                "{{URL}}users"
+              ],
+              "path": [
+                "create-admin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Users",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}users",
+              "host": [
+                "{{URL}}users"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "searchTerm",
+                  "value": "rafiul@sprwforge.com",
+                  "disabled": true
+                },
+                {
+                  "key": "sortBy",
+                  "value": "email",
+                  "disabled": true
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "desc",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"password\": \"securePass123\",\r\n    \"email\": \"arafat.rahman@example.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}auth/login",
+              "host": [
+                "{{URL}}auth"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exam",
+      "item": [
+        {
+          "name": "Create Exam",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Final Term Exam\",\r\n    \"totalCandidates\": 100,\r\n    \"totalSlots\": 50,\r\n    \"questionType\": \"MIXED\",\r\n    \"questionSet\":10,\r\n    \"startTime\": \"2026-05-01T10:00:00.000Z\",\r\n    \"endTime\": \"2026-05-01T12:00:00.000Z\",\r\n    \"duration\": 120\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}exams/create-exam",
+              "host": [
+                "{{URL}}exams"
+              ],
+              "path": [
+                "create-exam"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Questions",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"examId\": \"00e31b5f-54ff-418e-aba0-5d5a4898f30e\",\r\n  \"questions\": [\r\n    {\r\n      \"questionTitle\": \"What is 5 + 3?\",\r\n      \"type\": \"RADIO\",\r\n      \"options\": [\"6\", \"7\", \"8\", \"9\"],\r\n      \"correctAnswer\": \"8\"\r\n    },\r\n    {\r\n      \"questionTitle\": \"Which are prime numbers?\",\r\n      \"type\": \"CHECKBOX\",\r\n      \"options\": [\"2\", \"3\", \"4\", \"5\"],\r\n      \"correctAnswer\": [\"2\", \"3\", \"5\"]\r\n    },\r\n    {\r\n      \"questionTitle\": \"Explain encapsulation in OOP\",\r\n      \"type\": \"TEXT\"\r\n    },\r\n    {\r\n      \"questionTitle\": \"Which is a JavaScript framework?\",\r\n      \"type\": \"RADIO\",\r\n      \"options\": [\"Laravel\", \"Django\", \"React\", \"Spring\"],\r\n      \"correctAnswer\": \"React\"\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}exams/create-questions",
+              "host": [
+                "{{URL}}exams"
+              ],
+              "path": [
+                "create-questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Submit Exam",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"examId\": \"00e31b5f-54ff-418e-aba0-5d5a4898f30e\",\r\n    \"candidateId\": \"651585ec-1640-41dd-8f39-0b7f21a8cfeb\",\r\n    \"answers\": [\r\n        {\r\n            \"questionId\": \"7cce33d0-0235-4e6f-a1ef-0c1ac5f7bdfc\",\r\n            \"answer\": \"8\"\r\n        },\r\n        {\r\n            \"questionId\": \"e8777d1c-e6d7-4038-922f-e7ed124e709f\",\r\n            \"answer\": [\r\n                \"3\"\r\n            ]\r\n        },\r\n        {\r\n            \"questionId\": \"bbd48bf8-20b0-4bf0-b632-a8eeca2fc8f5\",\r\n            \"answer\": \"oop\"\r\n        },\r\n        {\r\n            \"questionId\": \"bae60e9b-dd84-4212-9df2-f24af2076c02\",\r\n            \"answer\": \"React\"\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}exams/submit-exam",
+              "host": [
+                "{{URL}}exams"
+              ],
+              "path": [
+                "submit-exam"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Exam",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "{{URL}}exams",
+              "host": [
+                "{{URL}}exams"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "searchTerm",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Question By Exam Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}exams/00e31b5f-54ff-418e-aba0-5d5a4898f30e/questions",
+              "host": [
+                "{{URL}}exams"
+              ],
+              "path": [
+                "00e31b5f-54ff-418e-aba0-5d5a4898f30e",
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
