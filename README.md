@@ -74,3 +74,9 @@ Example:
 ### 1. Clone Repository
 ```bash
 git clone https://github.com/devalamrafi/online-test-backend
+npm install
+npx prisma generate
+npx prisma migrate dev
+npm run dev 
+
+Please import the Postman collection for a better understanding. I have added the env description in the doc file.
